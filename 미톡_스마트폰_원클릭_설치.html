@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>미톡(Me Talk) 모바일 원클릭 자동 설치</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    body {
+      background: linear-gradient(180deg, #fee500 0%, #f7dc00 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #3a1d1d;
+    }
+    .install-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      background: #fee500;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: #3a1d1d;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+    p.sub { font-size: 0.88rem; color: #555; margin-bottom: 24px; line-height: 1.4; }
+    
+    .btn-big-install {
+      background: #fee500;
+      color: #3a1d1d;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 2px solid #3a1d1d;
+      border-radius: 18px;
+      padding: 16px 20px;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-big-install:active { transform: scale(0.97); }
+    
+    .btn-run-direct {
+      background: #edf2f7;
+      color: #2b6cb0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .install-guide-box {
+      margin-top: 24px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      width: 100%;
+      font-size: 0.8rem;
+      color: #4a5568;
+      line-height: 1.5;
+    }
+    .guide-item { display: flex; gap: 8px; margin-bottom: 8px; }
+    .guide-item i { color: #3182ce; margin-top: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="install-card">
+    <div class="app-icon">
+      <i class="fa-solid fa-comments"></i>
+    </div>
+    <h1>미톡 (Me Talk)</h1>
+    <p class="sub">카카오톡 내게쓰기 & 대화형 자동 분류기<br><strong>스마트폰에 앱으로 바로 설치합니다</strong></p>
+
+    <button class="btn-big-install" id="btnInstallNow">
+      <i class="fa-solid fa-download"></i> 스마트폰에 바로 설치
+    </button>
+
+    <button class="btn-run-direct" id="btnOpenApp">
+      <i class="fa-solid fa-arrow-right-to-bracket"></i> 설치 없이 바로 앱 실행하기
+    </button>
+
+    <div class="install-guide-box">
+      <div class="guide-item">
+        <i class="fa-solid fa-circle-check"></i>
+        <span><strong>안드로이드(삼성 갤럭시):</strong> [바로 설치] 터치 후 화면의 [설치]를 누르면 카톡 옆에 설치됩니다.</span>
+      </div>
+      <div class="guide-item">
+        <i class="fa-solid fa-apple-whole"></i>
+        <span><strong>아이폰(iOS):</strong> 하단 공유(<i class="fa-solid fa-arrow-up-from-bracket"></i>) 누른 후 <strong>[홈 화면에 추가]</strong>를 누르면 1초 만에 설치됩니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('btnInstallNow').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          alert('미톡 앱이 스마트폰 홈 화면에 설치되었습니다!');
+          window.location.href = 'index.html';
+        }
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS) {
+          alert('아이폰 설치 방법:\n하단 공유 버튼(네모+화살표 ↑)을 누른 후 [홈 화면에 추가]를 눌러주세요!');
+        } else {
+          // 브라우저 메뉴 안내 또는 바로 이동
+          if (confirm('설치 확인창이 뜨지 않는 경우 브라우저 메뉴의 [홈 화면에 추가]를 눌러주세요.\n지금 바로 미톡 앱으로 이동할까요?')) {
+            window.location.href = 'index.html';
+          }
+        }
+      }
+    });
+
+    document.getElementById('btnOpenApp').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // PWA 서비스워커 등록
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>

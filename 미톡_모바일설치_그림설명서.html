@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미톡(Me Talk) 모바일 설치 가이드 (그림 설명서)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    body {
+      background-color: #f1f4f8;
+      color: #2d3748;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px;
+    }
+    .guide-container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .header-box {
+      background: #fee500;
+      color: #3a1d1d;
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .header-box h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    .header-box p { font-size: 0.95rem; font-weight: 600; opacity: 0.85; }
+
+    .os-section {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .os-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1a202c;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .os-title i { font-size: 1.4rem; color: #3182ce; }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fafbfc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-header {
+      background: #edf2f7;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #2b6cb0;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: #2b6cb0;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* 시각적 목업 그래픽 */
+    .mock-screen {
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      min-height: 220px;
+      position: relative;
+    }
+
+    /* 그래픽 1: 카톡 말풍선 */
+    .kakao-mock-chat {
+      background: #b2c7da;
+      width: 100%;
+      padding: 20px 12px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .chat-bubble {
+      background: #fee500;
+      color: #3a1d1d;
+      padding: 10px 14px;
+      border-radius: 12px 12px 2px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      animation: tapPulse 1.8s infinite;
+    }
+    @keyframes tapPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .tap-hand {
+      font-size: 1.5rem;
+      color: #e53e3e;
+      position: absolute;
+      bottom: 24px;
+      right: 30px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    /* 그래픽 2: 설치 버튼 팝업 */
+    .install-mock-box {
+      border: 2px dashed #3182ce;
+      background: #ebf8ff;
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-mock-install {
+      background: #fee500;
+      color: #3a1d1d;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 2px solid #3a1d1d;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .phone-system-dialog {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      width: 90%;
+      font-size: 0.8rem;
+    }
+    .dialog-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+      font-weight: bold;
+      color: #3182ce;
+    }
+
+    /* 그래픽 3: 폰 바탕화면 아이콘 */
+    .phone-home-screen {
+      background: linear-gradient(135deg, #4a5568, #2d3748);
+      width: 100%;
+      border-radius: 14px;
+      padding: 20px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+    .app-icon-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-kakao {
+      width: 52px;
+      height: 52px;
+      background: #fee500;
+      color: #3a1d1d;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .icon-metalk {
+      width: 52px;
+      height: 52px;
+      background: #fee500;
+      color: #3a1d1d;
+      border: 2px solid #ffffff;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(254, 229, 0, 0.4);
+      position: relative;
+    }
+    .new-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #e53e3e;
+      color: white;
+      font-size: 0.6rem;
+      padding: 2px 5px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    .app-label {
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .step-desc {
+      padding: 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #4a5568;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .btn-open-install {
+      background: #3182ce;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: center;
+      box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+      font-size: 1rem;
+    }
+    .btn-open-install:hover {
+      background: #2b6cb0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="guide-container">
+    <div class="header-box">
+      <h1><i class="fa-solid fa-mobile-screen-button"></i> 미톡 모바일 설치 그림 가이드</h1>
+      <p>그림 순서대로 따라 하시면 핸드폰에 30초 만에 설치됩니다!</p>
+    </div>
+
+    <!-- 갤럭시 / 안드로이드 가이드 -->
+    <div class="os-section">
+      <div class="os-title">
+        <i class="fa-brands fa-android" style="color: #38a169;"></i>
+        <span>삼성 갤럭시 (안드로이드) 설치 방법</span>
+      </div>
+
+      <div class="step-grid">
+        <!-- 1단계 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <span>카톡 나와의 채팅에서 터치</span>
+          </div>
+          <div class="mock-screen">
+            <div class="kakao-mock-chat">
+              <div class="chat-bubble">
+                <i class="fa-solid fa-file-code"></i> 미톡_스마트폰_원클릭_설치.html
+              </div>
+            </div>
+            <i class="fa-solid fa-hand-pointer tap-hand"></i>
+          </div>
+          <div class="step-desc">
+            카카오톡 [나와의 채팅]에 전송된 <strong>미톡 설치 파일</strong>을 가볍게 터치합니다.
+          </div>
+        </div>
+
+        <!-- 2단계 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <span>[스마트폰에 바로 설치] 터치</span>
+          </div>
+          <div class="mock-screen">
+            <div class="install-mock-box">
+              <div class="btn-mock-install">
+                <i class="fa-solid fa-download"></i> 스마트폰에 바로 설치
+              </div>
+              <div class="phone-system-dialog">
+                <span>"홈 화면에 앱을 추가하시겠습니까?"</span>
+                <div class="dialog-btns">
+                  <span>취소</span>
+                  <span style="color:#2b6cb0; text-decoration: underline;">[추가/설치]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-desc">
+            노란색 <strong>[스마트폰에 바로 설치]</strong> 버튼을 누르고, 뜨는 팝업에서 <strong>[설치]</strong> 또는 <strong>[추가]</strong>를 누릅니다.
+          </div>
+        </div>
+
+        <!-- 3단계 완료 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <span>바탕화면에 설치 완료!</span>
+          </div>
+          <div class="mock-screen">
+            <div class="phone-home-screen">
+              <div class="app-icon-wrap">
+                <div class="icon-kakao"><i class="fa-solid fa-comment"></i></div>
+                <span class="app-label">카카오톡</span>
+              </div>
+              <div class="app-icon-wrap">
+                <div class="icon-metalk">
+                  <i class="fa-solid fa-comments"></i>
+                  <span class="new-badge">NEW</span>
+                </div>
+                <span class="app-label" style="color:#fee500; font-weight:800;">미톡</span>
+              </div>
+            </div>
+          </div>
+          <div class="step-desc">
+            스마트폰 바탕화면 카카오톡 바로 옆에 <strong>'미톡'</strong> 앱 아이콘이 생겼습니다! 이제 누르기만 하면 바로 실행됩니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 아이폰 (iOS) 가이드 -->
+    <div class="os-section">
+      <div class="os-title">
+        <i class="fa-brands fa-apple" style="color: #1a202c;"></i>
+        <span>아이폰 (iPhone / iOS) 설치 방법</span>
+      </div>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <span>하단 공유 버튼 터치</span>
+          </div>
+          <div class="mock-screen">
+            <div style="font-size: 2.8rem; color: #3182ce;">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            </div>
+            <span style="font-size:0.85rem; font-weight:700; margin-top:8px; color:#4a5568;">사파리 하단 네모 화살표</span>
+          </div>
+          <div class="step-desc">
+            아이폰 화면 하단(또는 상단)의 <strong>공유 아이콘 (네모 위로 화살표 ↑)</strong>을 터치합니다.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <span>[홈 화면에 추가] 선택</span>
+          </div>
+          <div class="mock-screen">
+            <div style="background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 18px; display:flex; align-items:center; gap:10px; font-weight:bold; font-size:0.9rem;">
+              <i class="fa-regular fa-square-plus" style="font-size:1.3rem; color:#2b6cb0;"></i>
+              <span>홈 화면에 추가</span>
+            </div>
+          </div>
+          <div class="step-desc">
+            목록에서 <strong>[홈 화면에 추가]</strong>를 누른 후 오른쪽 위의 <strong>[추가]</strong>를 누르면 설치 끝!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 바로 열기 버튼 -->
+    <a href="index.html" class="btn-open-install">
+      <i class="fa-solid fa-play"></i> 미톡 어플 화면으로 이동하기
+    </a>
+  </div>
+
+</body>
+</html>

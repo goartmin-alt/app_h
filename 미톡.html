@@ -1,0 +1,2709 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>미톡 (Me Talk) - 카톡 내게쓰기 & 대화형 보관함</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#fee500">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="미톡 (Me Talk)">
+  <style>
+/* Reset & Variables */
+:root {
+  --bg-app: #b2c7da; /* 카카오톡 스타일 연파랑 배경 */
+  --bg-header: #a0b7cc;
+  --bg-card: #ffffff;
+  --kakao-yellow: #fee500;
+  --kakao-brown: #3a1d1d;
+  --kakao-yellow-bubble: #fae100;
+  --bubble-received: #ffffff;
+  --bubble-shared: #e7f3ff;
+  --text-primary: #191919;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --border-color: #d1dbe5;
+  --link-color: #2b6cb0;
+  --chip-active-bg: #3c4048;
+  --chip-active-text: #ffffff;
+  --danger-color: #e53e3e;
+  --success-color: #38a169;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.12);
+  --radius-bubble: 15px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #e9eef2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 10px;
+  color: var(--text-primary);
+}
+
+/* Mobile Frame Container */
+.mobile-wrapper {
+  width: 100%;
+  max-width: 480px;
+  height: 94vh;
+  max-height: 900px;
+  background-color: var(--bg-app);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.app-header {
+  background-color: var(--bg-header);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-logo-icon {
+  font-size: 1.6rem;
+  color: var(--kakao-brown);
+  background: var(--kakao-yellow);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a202c;
+  line-height: 1.2;
+}
+
+.sub-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.header-subtitle {
+  font-size: 0.75rem;
+  color: #4a5568;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-install-btn {
+  background-color: #fee500;
+  color: #3a1d1d;
+  border: 1px solid #d4be00;
+  border-radius: 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.15s, background-color 0.2s;
+  animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.header-install-btn:hover {
+  background-color: #f7dc00;
+}
+
+/* Quick Install Banner */
+.quick-install-banner {
+  background: linear-gradient(135deg, #2b6cb0, #3182ce);
+  color: #ffffff;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-left i {
+  font-size: 1.4rem;
+  color: #fee500;
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner-text strong {
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.banner-text span {
+  font-size: 0.68rem;
+  opacity: 0.9;
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-btn.install {
+  background-color: #fee500;
+  color: #3a1d1d;
+  border: none;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.banner-btn.close {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 4px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: #2d3748;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Category Bar Container & + Add Button */
+.category-bar-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f7f9fb;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 8px 0 0;
+}
+
+.category-nav {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  padding: 10px 10px 10px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-chips-slot {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.btn-add-category {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: 1px dashed #718096;
+  background-color: #ffffff;
+  color: #2b6cb0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  margin-left: 4px;
+}
+
+.btn-add-category:hover {
+  background-color: #ebf8ff;
+  border-color: #3182ce;
+  transform: scale(1.08);
+}
+
+.cat-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #d2dbe5;
+  background-color: #ffffff;
+  color: #4a5568;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cat-chip .chip-del-btn {
+  display: none;
+  font-size: 0.65rem;
+  margin-left: 2px;
+  color: #a0aec0;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.cat-chip.custom-chip:hover .chip-del-btn {
+  display: inline-block;
+}
+
+.cat-chip .chip-del-btn:hover {
+  color: #e53e3e;
+}
+
+.cat-chip i {
+  font-size: 0.85rem;
+}
+
+.cat-chip:hover {
+  background-color: #edf2f7;
+}
+
+.cat-chip.active {
+  background-color: #2c3e50;
+  color: #ffffff;
+  border-color: #2c3e50;
+}
+
+.cat-chip.active .count-badge {
+  background-color: #fee500;
+  color: #3a1d1d;
+}
+
+.cat-chip.share-chip {
+  border-color: #bee3f8;
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+}
+
+.cat-chip.share-chip.active {
+  background-color: #2b6cb0;
+  color: #ffffff;
+  border-color: #2b6cb0;
+}
+
+.count-badge {
+  display: inline-block;
+  background-color: #edf2f7;
+  color: #4a5568;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 2px;
+  font-weight: 700;
+}
+
+/* Shared Recipients Sub-bar */
+.shared-recipients-bar {
+  background-color: #e2e8f0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid #cbd5e0;
+}
+
+.shared-recipients-bar .label {
+  font-size: 0.76rem;
+  color: #4a5568;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.recipient-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.recip-chip {
+  background: white;
+  border: 1px solid #cbd5e1;
+  font-size: 0.76rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.recip-chip.active {
+  background-color: #3182ce;
+  color: white;
+  border-color: #3182ce;
+}
+
+/* Chat Main Area */
+.chat-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-date-divider {
+  text-align: center;
+  margin: 8px 0 16px 0;
+}
+
+.chat-date-divider span {
+  background-color: rgba(0, 0, 0, 0.14);
+  color: #ffffff;
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-weight: 500;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Message Bubble Styles */
+.message-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 내게 쓴 메시지 (우측 노란색) */
+.message-row.my-message {
+  align-self: flex-end;
+}
+
+.message-row.my-message .bubble-container {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.message-row.my-message .bubble {
+  background-color: var(--kakao-yellow-bubble);
+  border-radius: var(--radius-bubble) var(--radius-bubble) 2px var(--radius-bubble);
+  box-shadow: var(--shadow-sm);
+  color: #191919;
+}
+
+/* 다른 사람에게 공유한 메시지 (대화형 구분 - 좌측/우측 구분 강조) */
+.message-row.shared-message {
+  align-self: flex-start;
+  max-width: 90%;
+}
+
+.message-row.shared-message .bubble-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.message-row.shared-message .bubble {
+  background-color: #ffffff;
+  border: 1px solid #cce3f5;
+  border-radius: var(--radius-bubble) var(--radius-bubble) var(--radius-bubble) 2px;
+  box-shadow: var(--shadow-sm);
+}
+
+.shared-avatar-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background-color: #3182ce;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.shared-header-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2b6cb0;
+}
+
+.shared-tag {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  border: 1px solid #bee3f8;
+}
+
+.bubble {
+  padding: 9px 13px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  word-break: break-word;
+  position: relative;
+}
+
+/* Message Meta (시간, 카테고리 뱃지) */
+.message-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.65rem;
+  color: #555555;
+  margin-bottom: 1px;
+}
+
+.message-row.my-message .message-meta {
+  align-items: flex-end;
+}
+
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.cat-memo-tag { color: #805ad5; }
+.cat-link-tag { color: #2b6cb0; }
+.cat-photo-tag { color: #d69e2e; }
+.cat-file-tag { color: #319795; }
+
+/* Category-specific card contents inside bubble */
+.card-content-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.link-preview-box {
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.link-preview-box:hover {
+  background-color: #edf2f7;
+}
+
+.link-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.link-url {
+  font-size: 0.72rem;
+  color: #3182ce;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.card-content-photo img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.card-content-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f7fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.card-content-file .file-icon {
+  font-size: 1.8rem;
+  color: #4a5568;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.file-name {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #2d3748;
+}
+
+.file-size {
+  font-size: 0.7rem;
+  color: #718096;
+}
+
+.btn-download-file {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #3182ce;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Bubble action hover/tap menu (삭제, 공유, 복사) */
+.bubble-actions {
+  display: none;
+  position: absolute;
+  top: -24px;
+  right: 0;
+  background-color: rgba(30, 41, 59, 0.9);
+  border-radius: 14px;
+  padding: 2px 6px;
+  gap: 4px;
+  z-index: 10;
+}
+
+.message-row:hover .bubble-actions,
+.message-row:focus-within .bubble-actions {
+  display: flex;
+}
+
+.bubble-act-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 0.72rem;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+.bubble-act-btn:hover {
+  color: #fee500;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #4a5568;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.empty-state i {
+  font-size: 2.8rem;
+  color: #718096;
+  opacity: 0.7;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+}
+
+.empty-state span {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+/* Footer & Input */
+.chat-footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-color);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quick-category-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.quick-category-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.selector-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #718096;
+  white-space: nowrap;
+}
+
+.radio-label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.radio-label input {
+  display: none;
+}
+
+.radio-label span {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  color: #4a5568;
+  background-color: #f7fafc;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.radio-label input:checked + span {
+  background-color: #3182ce;
+  color: #ffffff;
+  border-color: #3182ce;
+  font-weight: 600;
+}
+
+/* Attachment Preview */
+.attachment-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #edf2f7;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.btn-cancel-attach {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  cursor: pointer;
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.attach-btn {
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  color: #718096;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color 0.15s;
+}
+
+.attach-btn:hover {
+  color: #3182ce;
+}
+
+.text-input-wrap {
+  flex: 1;
+  background-color: #f1f3f5;
+  border-radius: 18px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+}
+
+.text-input-wrap textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  max-height: 80px;
+  color: #191919;
+}
+
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--kakao-yellow);
+  color: var(--kakao-brown);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s, background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.send-btn:hover {
+  background-color: #f5dc00;
+}
+
+.send-btn:active {
+  transform: scale(0.95);
+}
+
+/* Modals */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-card {
+  background-color: #ffffff;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 85%;
+}
+
+.modal-card.mini {
+  max-width: 320px;
+}
+
+.modal-header {
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 0.95rem;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: #a0aec0;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4a5568;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.recipient-input-group input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.recipient-input-group input:focus {
+  border-color: #3182ce;
+}
+
+.preset-recipients {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  border: 1px solid #cbd5e1;
+  background-color: #f1f5f9;
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.share-items-select-list {
+  max-height: 140px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f8fafc;
+}
+
+.share-select-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.modal-body textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 0.85rem;
+  resize: none;
+  outline: none;
+}
+
+.modal-footer {
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: #fee500;
+  color: #3a1d1d;
+  font-weight: 700;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  font-weight: 600;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-action-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  text-align: left;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2d3748;
+}
+
+.menu-action-btn:hover {
+  background-color: #f7fafc;
+}
+
+.menu-action-btn.danger {
+  color: #e53e3e;
+}
+
+/* Category Add Modal Styling */
+.icon-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.icon-pick-btn {
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 1.1rem;
+  color: #4a5568;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.icon-pick-btn:hover {
+  background-color: #edf2f7;
+}
+
+.icon-pick-btn.active {
+  background-color: #3182ce;
+  color: #ffffff;
+  border-color: #3182ce;
+}
+
+.color-selector-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+
+.color-dot.active {
+  transform: scale(1.2);
+  border-color: #1a202c;
+  box-shadow: 0 0 0 2px white inset;
+}
+
+/* KakaoTalk Share & Plugin Modal Styling */
+.btn-kakao-share {
+  background-color: #fee500;
+  color: #3a1d1d;
+  font-weight: 700;
+  border: 1px solid #e5ce00;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-kakao-share:hover {
+  background-color: #f7dc00;
+}
+
+.kakao-sync-btn {
+  background-color: #fff9db !important;
+  border-color: #fee500 !important;
+  font-weight: 600;
+}
+
+.kakao-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-banner {
+  display: flex;
+  gap: 12px;
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  border-radius: 10px;
+  align-items: center;
+}
+
+.guide-banner i {
+  font-size: 1.8rem;
+  color: #3182ce;
+}
+
+.guide-banner strong {
+  font-size: 0.88rem;
+  color: #2d3748;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.guide-banner p {
+  font-size: 0.76rem;
+  color: #718096;
+  line-height: 1.35;
+}
+
+.guide-steps h4 {
+  font-size: 0.85rem;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.guide-steps h4 i {
+  color: #3182ce;
+  font-size: 0.8rem;
+}
+
+.guide-steps p {
+  font-size: 0.78rem;
+  color: #4a5568;
+  line-height: 1.45;
+  padding-left: 18px;
+}
+
+.copy-link-box {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.copy-link-box input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  background-color: #f8fafc;
+  color: #4a5568;
+}
+
+/* Simple Install Modal UI */
+.simple-install-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.app-icon-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mock-app-icon {
+  width: 64px;
+  height: 64px;
+  background-color: var(--kakao-yellow);
+  color: var(--kakao-brown);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 1.5rem;
+  position: relative;
+}
+
+.mock-app-icon span {
+  font-size: 0.65rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.app-icon-preview p {
+  font-size: 0.82rem;
+  color: #4a5568;
+}
+
+.easy-instruction-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inst-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  background-color: #3182ce;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-desc {
+  font-size: 0.8rem;
+  color: #2d3748;
+}
+
+.inst-note {
+  font-size: 0.72rem;
+  color: #718096;
+  background-color: #edf2f7;
+  padding: 8px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.btn-primary.full-width {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+
+
+
+</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Kakao JavaScript SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
+</head>
+<body>
+  <div class="mobile-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <i class="fa-solid fa-comments app-logo-icon"></i>
+        <div class="header-titles">
+          <h1 class="header-title">미톡 <span class="sub-title">Me Talk</span></h1>
+          <span class="header-subtitle" id="currentViewTitle">나와의 대화 (전체)</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-install-btn" id="btnHeaderInstall" title="폰에 바로 설치하기">
+          <i class="fa-solid fa-download"></i> <span>앱 설치</span>
+        </button>
+        <button class="icon-btn" id="btnShareModal" title="외부/친구에게 공유">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <button class="icon-btn" id="btnBackup" title="데이터 관리">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- 원클릭 간편 설치 알림 배너 -->
+    <div class="quick-install-banner" id="quickInstallBanner">
+      <div class="banner-left">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <div class="banner-text">
+          <strong>스마트폰에 미톡 앱 설치하기</strong>
+          <span>카톡 옆에 독립 앱으로 바로 설치됩니다</span>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button class="banner-btn install" id="btnBannerInstall">설치</button>
+        <button class="banner-btn close" id="btnCloseBanner"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar (메모, 링크, 파일, 사진 + 커스텀 + 공유 + 추가버튼) -->
+    <div class="category-bar-wrapper">
+      <nav class="category-nav" id="categoryNav">
+        <button class="cat-chip active" data-category="all">
+          <i class="fa-solid fa-border-all"></i>
+          <span>전체</span>
+          <span class="count-badge" id="count-all">0</span>
+        </button>
+        <button class="cat-chip" data-category="memo">
+          <i class="fa-solid fa-note-sticky"></i>
+          <span>메모</span>
+          <span class="count-badge" id="count-memo">0</span>
+        </button>
+        <button class="cat-chip" data-category="link">
+          <i class="fa-solid fa-link"></i>
+          <span>링크</span>
+          <span class="count-badge" id="count-link">0</span>
+        </button>
+        <button class="cat-chip" data-category="photo">
+          <i class="fa-solid fa-image"></i>
+          <span>사진</span>
+          <span class="count-badge" id="count-photo">0</span>
+        </button>
+        <button class="cat-chip" data-category="file">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>파일</span>
+          <span class="count-badge" id="count-file">0</span>
+        </button>
+        <!-- 동적으로 추가되는 사용자 정의 카테고리 슬롯 -->
+        <span id="customCategoryChipsSlot" class="custom-chips-slot"></span>
+        <button class="cat-chip share-chip" data-category="shared">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>공유함</span>
+          <span class="count-badge" id="count-shared">0</span>
+        </button>
+      </nav>
+      <!-- 카테고리 추가 + 버튼 -->
+      <button class="btn-add-category" id="btnAddCategory" title="새 카테고리 추가">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+
+    <!-- Sub-tab for Shared view (수신자별 대화방/구분 필터) -->
+    <div class="shared-recipients-bar" id="sharedRecipientsBar" style="display: none;">
+      <span class="label"><i class="fa-solid fa-user-group"></i> 대화 대상:</span>
+      <div class="recipient-chips" id="recipientChipsContainer">
+        <!-- 동적으로 추가되는 공유 상대방 칩 -->
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <main class="chat-main" id="chatArea">
+      <div class="chat-date-divider">
+        <span>오늘</span>
+      </div>
+      <div class="message-list" id="messageList">
+        <!-- 메시지가 여기에 동적으로 렌더링됩니다 -->
+      </div>
+    </main>
+
+    <!-- Input Section -->
+    <footer class="chat-footer">
+      <!-- 분류 선택 팝오버 / 카테고리 툴바 -->
+      <div class="quick-category-selector" id="quickCategorySelector">
+        <span class="selector-label">작성 모드:</span>
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="auto" checked>
+          <span><i class="fa-solid fa-wand-magic-sparkles"></i> 자동분류</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="memo">
+          <span><i class="fa-solid fa-note-sticky"></i> 메모</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="link">
+          <span><i class="fa-solid fa-link"></i> 링크</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="photo">
+          <span><i class="fa-solid fa-image"></i> 사진</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="file">
+          <span><i class="fa-solid fa-file-lines"></i> 파일</span>
+        </label>
+        <span id="customCategoryRadiosSlot"></span>
+      </div>
+
+      <!-- Attachment Preview (파일/사진 첨부 시) -->
+      <div class="attachment-preview" id="attachmentPreview" style="display: none;">
+        <div class="preview-content" id="previewContent"></div>
+        <button class="btn-cancel-attach" id="btnCancelAttach" title="취소">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="input-row">
+        <!-- 파일/사진 추가 버튼 -->
+        <div class="attachment-buttons">
+          <button class="attach-btn" id="btnPhotoUpload" title="사진 올리기">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+          <button class="attach-btn" id="btnFileUpload" title="파일 올리기">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+          <input type="file" id="photoInput" accept="image/*" style="display: none;">
+          <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <!-- 메시지 입력창 -->
+        <div class="text-input-wrap">
+          <textarea id="messageInput" rows="1" placeholder="나에게 남길 메모나 링크를 입력하세요..."></textarea>
+        </div>
+
+        <!-- 전송 버튼 -->
+        <button class="send-btn" id="btnSend" title="남기기">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 공유 팝업 모달 (다른 사람에게 공유하기) -->
+  <div class="modal-overlay" id="shareModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-share-nodes"></i> 다른 사람에게 대화형으로 공유</h3>
+        <button class="modal-close" id="btnCloseShareModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">받는 사람 / 그룹명:</label>
+        <div class="recipient-input-group">
+          <input type="text" id="shareRecipientInput" placeholder="예: 김대리, 마케팅팀, 엄마, 프로젝트팀" />
+          <div class="preset-recipients">
+            <button class="preset-btn" data-name="김대리">김대리</button>
+            <button class="preset-btn" data-name="이팀장">이팀장</button>
+            <button class="preset-btn" data-name="가족톡">가족톡</button>
+            <button class="preset-btn" data-name="동기모임">동기모임</button>
+          </div>
+        </div>
+
+        <label class="form-label" style="margin-top: 14px;">공유할 내용 선택 (최근 항목):</label>
+        <div class="share-items-select-list" id="shareItemsList">
+          <!-- 최근 내게쓰기 목록이 체크박스로 로드됨 -->
+        </div>
+
+        <label class="form-label" style="margin-top: 14px;">또는 직접 메시지 작성:</label>
+        <textarea id="shareDirectMessage" rows="2" placeholder="공유할 메시지나 코멘트를 입력하세요..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelShare">취소</button>
+        <button class="btn-kakao-share" id="btnKakaoTalkShare" title="카카오톡 앱으로 직접 공유"><i class="fa-solid fa-comment"></i> 카카오톡 공유</button>
+        <button class="btn-primary" id="btnConfirmShare"><i class="fa-solid fa-paper-plane"></i> 대화형으로 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 데이터 백업/초기화 모달 -->
+  <div class="modal-overlay" id="menuModal" style="display: none;">
+    <div class="modal-card mini">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-gear"></i> 미톡 설정 및 데이터</h3>
+        <button class="modal-close" id="btnCloseMenuModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body menu-options">
+        <button class="menu-action-btn" id="btnLoadSampleData">
+          <i class="fa-solid fa-database"></i> 기본 예시 데이터 불러오기
+        </button>
+        <button class="menu-action-btn kakao-sync-btn" id="btnOpenKakaoGuide">
+          <i class="fa-solid fa-comment-dots" style="color: #3a1d1d;"></i> 카카오톡 플러그인/바로가기 안내
+        </button>
+        <button class="menu-action-btn" id="btnExportJson">
+          <i class="fa-solid fa-file-export"></i> 대화 내용 내보내기 (JSON 백업)
+        </button>
+        <button class="menu-action-btn danger" id="btnClearData">
+          <i class="fa-solid fa-trash-can"></i> 전체 데이터 초기화
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 새 카테고리 추가 모달 -->
+  <div class="modal-overlay" id="addCategoryModal" style="display: none;">
+    <div class="modal-card mini">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-folder-plus"></i> 새 카테고리 추가</h3>
+        <button class="modal-close" id="btnCloseAddCatModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">카테고리 이름:</label>
+        <div class="recipient-input-group">
+          <input type="text" id="newCategoryNameInput" placeholder="예: 할일, 아이디어, 영수증, 쇼핑" maxlength="10" />
+        </div>
+
+        <label class="form-label" style="margin-top: 14px;">아이콘 선택:</label>
+        <div class="icon-selector-grid" id="iconSelectorGrid">
+          <button type="button" class="icon-pick-btn active" data-icon="fa-tag"><i class="fa-solid fa-tag"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-bookmark"><i class="fa-solid fa-bookmark"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-check-double"><i class="fa-solid fa-check-double"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-lightbulb"><i class="fa-solid fa-lightbulb"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-cart-shopping"><i class="fa-solid fa-cart-shopping"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-heart"><i class="fa-solid fa-heart"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-star"><i class="fa-solid fa-star"></i></button>
+          <button type="button" class="icon-pick-btn" data-icon="fa-receipt"><i class="fa-solid fa-receipt"></i></button>
+        </div>
+
+        <label class="form-label" style="margin-top: 14px;">색상 테마:</label>
+        <div class="color-selector-row" id="colorSelectorRow">
+          <span class="color-dot active" data-color="#e53e3e" style="background-color: #e53e3e;"></span>
+          <span class="color-dot" data-color="#dd6b20" style="background-color: #dd6b20;"></span>
+          <span class="color-dot" data-color="#38a169" style="background-color: #38a169;"></span>
+          <span class="color-dot" data-color="#3182ce" style="background-color: #3182ce;"></span>
+          <span class="color-dot" data-color="#805ad5" style="background-color: #805ad5;"></span>
+          <span class="color-dot" data-color="#d53f8c" style="background-color: #d53f8c;"></span>
+          <span class="color-dot" data-color="#4a5568" style="background-color: #4a5568;"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelAddCat">취소</button>
+        <button class="btn-primary" id="btnSaveCategory"><i class="fa-solid fa-check"></i> 추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카카오톡 연동 / 플러그인 설치 가이드 모달 -->
+  <div class="modal-overlay" id="kakaoGuideModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-comment-dots" style="color:#fee500;"></i> 카카오톡 플러그인 & 설치 가이드</h3>
+        <button class="modal-close" id="btnCloseKakaoGuideModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body kakao-guide-body">
+        <div class="guide-banner">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <strong>카카오톡 내에 위젯 / 플러그인처럼 등록하기</strong>
+            <p>일반 카카오톡은 외부 플러그인 스토어가 닫혀있어, 카카오의 공식 인앱 웹뷰(In-app Browser) 및 챗봇/바로가기 링크 방식으로 연동됩니다.</p>
+          </div>
+        </div>
+
+        <div class="guide-steps">
+          <h4><i class="fa-solid fa-1"></i> 카톡 '나와의 채팅방' 상단 고정 (가장 추천)</h4>
+          <p>카톡 [나와의 채팅]에 본 앱의 링크를 전송한 후, 카톡 상단의 <strong>[공지 등록 📌]</strong> 또는 <strong>[채팅방 상단 고정]</strong>을 누르면 카톡 내에서 1초 만에 플러그인처럼 바로 열립니다.</p>
+
+          <h4 style="margin-top: 14px;"><i class="fa-solid fa-2"></i> 스마트폰 홈 화면에 '독립 카톡 앱'으로 설치</h4>
+          <p>Chrome 또는 Safari에서 <strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 카카오톡 아이콘 옆에 독립 어플로 설치되어 오프라인에서도 작동합니다.</p>
+
+          <h4 style="margin-top: 14px;"><i class="fa-solid fa-3"></i> 카카오톡 오픈빌더 챗봇 플러그인 연동</h4>
+          <p>카카오 비즈니스 계정에서 오픈빌더 스킬 서버 URL로 본 앱의 웹훅 엔드포인트를 연결하면, 카톡 대화창 내에서 직접 분류 및 조회 응답을 주고받을 수 있습니다.</p>
+        </div>
+
+        <div class="copy-link-box">
+          <input type="text" id="appShareUrlInput" readonly value="https://metalk.app" />
+          <button class="btn-primary" id="btnCopyAppUrl"><i class="fa-regular fa-copy"></i> 카톡 전송용 링크 복사</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btnConfirmKakaoGuide">확인 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초간단 사진/일러스트 설치 팝업 모달 -->
+  <div class="modal-overlay" id="simpleInstallModal" style="display: none;">
+    <div class="modal-card mini">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-cloud-arrow-down" style="color:#2b6cb0;"></i> 1초 만에 스마트폰에 설치</h3>
+        <button class="modal-close" id="btnCloseSimpleInstall"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body simple-install-body">
+        <div class="app-icon-preview">
+          <div class="mock-app-icon">
+            <i class="fa-solid fa-comments"></i>
+            <span>미톡</span>
+          </div>
+          <p>카카오톡 바로 옆에 <strong>'미톡'</strong> 앱 아이콘이 생깁니다!</p>
+        </div>
+
+        <div class="easy-instruction-box">
+          <div class="inst-step">
+            <div class="step-num">1</div>
+            <div class="step-desc">
+              <strong>[지금 바로 설치하기]</strong> 버튼을 누릅니다.
+            </div>
+          </div>
+          <div class="inst-step">
+            <div class="step-num">2</div>
+            <div class="step-desc">
+              화면에 나타나는 <strong>[설치]</strong> 또는 <strong>[추가]</strong>를 누르면 끝!
+            </div>
+          </div>
+          <div class="inst-note">
+            <i class="fa-brands fa-apple"></i> 아이폰인 경우: 하단 공유버튼(<i class="fa-solid fa-arrow-up-from-bracket"></i>) 누른 후 <strong>[홈 화면에 추가]</strong>를 누르시면 됩니다.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary full-width" id="btnDoPwaInstall">
+          <i class="fa-solid fa-download"></i> 지금 바로 설치하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * Me Talk (미톡) - 카톡 내게쓰기 & 대화형 보관/공유 어플리케이션
+ */
+
+// 로컬 스토리지 키
+const STORAGE_KEY = 'metalk_messages_v1';
+const CATEGORY_STORAGE_KEY = 'metalk_custom_categories_v1';
+
+// 기본 초기 샘플 데이터 (앱 최초 실행 시)
+const DEFAULT_SAMPLES = [
+  {
+    id: 'msg_1',
+    category: 'memo',
+    content: '내일 오후 3시 팀 주간 회의 준비하기\n- 4분기 실적 보고서\n- 신규 프로젝트 기획안 검토',
+    timestamp: Date.now() - 1000 * 60 * 120, // 2시간 전
+    isShared: false,
+    sharedTo: null
+  },
+  {
+    id: 'msg_2',
+    category: 'link',
+    content: 'https://github.com/trending - 요즘 뜨는 오픈소스 리스트 체크',
+    url: 'https://github.com/trending',
+    urlTitle: 'Trending Repositories on GitHub',
+    timestamp: Date.now() - 1000 * 60 * 90,
+    isShared: false,
+    sharedTo: null
+  },
+  {
+    id: 'msg_3',
+    category: 'photo',
+    content: '아이디어 회의 화이트보드 스케치',
+    imageUrl: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60',
+    timestamp: Date.now() - 1000 * 60 * 50,
+    isShared: false,
+    sharedTo: null
+  },
+  {
+    id: 'msg_4',
+    category: 'file',
+    content: '2026_업무보고서_초안.pdf',
+    fileName: '2026_업무보고서_초안.pdf',
+    fileSize: '2.4 MB',
+    fileType: 'pdf',
+    timestamp: Date.now() - 1000 * 60 * 30,
+    isShared: false,
+    sharedTo: null
+  },
+  {
+    id: 'msg_5',
+    category: 'link',
+    content: '김대리님, 회의 때 말씀드린 디자인 시스템 레퍼런스 공유드립니다!\nhttps://tailwindcss.com',
+    url: 'https://tailwindcss.com',
+    urlTitle: 'Tailwind CSS - Rapidly build modern websites',
+    timestamp: Date.now() - 1000 * 60 * 15,
+    isShared: true,
+    sharedTo: '김대리'
+  },
+  {
+    id: 'msg_6',
+    category: 'memo',
+    content: '이번 주 금요일 회식 장소 예약 완료되었습니다. (강남역 5번 출구)',
+    timestamp: Date.now() - 1000 * 60 * 5,
+    isShared: true,
+    sharedTo: '기획팀 단톡'
+  }
+];
+
+class MeTalkApp {
+  constructor() {
+    this.messages = this.loadMessages();
+    this.customCategories = this.loadCustomCategories(); // [{ id, name, icon, color }]
+    this.currentCategory = 'all'; // all, memo, link, photo, file, shared, or customId
+    this.currentRecipientFilter = 'all'; // shared 뷰에서의 대상별 필터
+    this.stagedAttachment = null; // { type: 'photo'|'file', data: ... }
+
+    // 카테고리 추가 모달 선택 상태
+    this.selectedIcon = 'fa-tag';
+    this.selectedColor = '#e53e3e';
+
+    this.initElements();
+    this.bindEvents();
+    this.renderCustomCategoriesUI();
+    this.render();
+  }
+
+  loadMessages() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLES));
+      return [...DEFAULT_SAMPLES];
+    }
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      console.error('Failed to parse messages', e);
+      return [];
+    }
+  }
+
+  saveMessages() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.messages));
+  }
+
+  loadCustomCategories() {
+    const raw = localStorage.getItem(CATEGORY_STORAGE_KEY);
+    if (!raw) {
+      return [];
+    }
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  saveCustomCategories() {
+    localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(this.customCategories));
+  }
+
+  initElements() {
+    this.messageListEl = document.getElementById('messageList');
+    this.messageInputEl = document.getElementById('messageInput');
+    this.btnSendEl = document.getElementById('btnSend');
+    this.categoryNavEl = document.getElementById('categoryNav');
+    this.currentViewTitleEl = document.getElementById('currentViewTitle');
+    this.sharedRecipientsBarEl = document.getElementById('sharedRecipientsBar');
+    this.recipientChipsContainerEl = document.getElementById('recipientChipsContainer');
+
+    // 카테고리 슬롯들
+    this.customCategoryChipsSlotEl = document.getElementById('customCategoryChipsSlot');
+    this.customCategoryRadiosSlotEl = document.getElementById('customCategoryRadiosSlot');
+    this.btnAddCategoryEl = document.getElementById('btnAddCategory');
+
+    // Counts
+    this.countAllEl = document.getElementById('count-all');
+    this.countMemoEl = document.getElementById('count-memo');
+    this.countLinkEl = document.getElementById('count-link');
+    this.countPhotoEl = document.getElementById('count-photo');
+    this.countFileEl = document.getElementById('count-file');
+    this.countSharedEl = document.getElementById('count-shared');
+
+    // Attachments
+    this.btnPhotoUploadEl = document.getElementById('btnPhotoUpload');
+    this.btnFileUploadEl = document.getElementById('btnFileUpload');
+    this.photoInputEl = document.getElementById('photoInput');
+    this.fileInputEl = document.getElementById('fileInput');
+    this.attachmentPreviewEl = document.getElementById('attachmentPreview');
+    this.previewContentEl = document.getElementById('previewContent');
+    this.btnCancelAttachEl = document.getElementById('btnCancelAttach');
+
+    // Modals
+    this.shareModalEl = document.getElementById('shareModal');
+    this.btnShareModalEl = document.getElementById('btnShareModal');
+    this.btnCloseShareModalEl = document.getElementById('btnCloseShareModal');
+    this.btnCancelShareEl = document.getElementById('btnCancelShare');
+    this.btnConfirmShareEl = document.getElementById('btnConfirmShare');
+    this.shareRecipientInputEl = document.getElementById('shareRecipientInput');
+    this.shareItemsListEl = document.getElementById('shareItemsList');
+    this.shareDirectMessageEl = document.getElementById('shareDirectMessage');
+
+    this.menuModalEl = document.getElementById('menuModal');
+    this.btnBackupEl = document.getElementById('btnBackup');
+    this.btnCloseMenuModalEl = document.getElementById('btnCloseMenuModal');
+    this.btnLoadSampleDataEl = document.getElementById('btnLoadSampleData');
+    this.btnExportJsonEl = document.getElementById('btnExportJson');
+    this.btnClearDataEl = document.getElementById('btnClearData');
+
+    // 카카오 연동 및 가이드 모달 관련
+    this.kakaoGuideModalEl = document.getElementById('kakaoGuideModal');
+    this.btnCloseKakaoGuideModalEl = document.getElementById('btnCloseKakaoGuideModal');
+    this.btnConfirmKakaoGuideEl = document.getElementById('btnConfirmKakaoGuide');
+    this.btnOpenKakaoGuideEl = document.getElementById('btnOpenKakaoGuide');
+    this.btnKakaoTalkShareEl = document.getElementById('btnKakaoTalkShare');
+    this.btnCopyAppUrlEl = document.getElementById('btnCopyAppUrl');
+    this.appShareUrlInputEl = document.getElementById('appShareUrlInput');
+
+    // 간편 설치 UI 요소
+    this.quickInstallBannerEl = document.getElementById('quickInstallBanner');
+    this.btnBannerInstallEl = document.getElementById('btnBannerInstall');
+    this.btnCloseBannerEl = document.getElementById('btnCloseBanner');
+    this.btnHeaderInstallEl = document.getElementById('btnHeaderInstall');
+    this.simpleInstallModalEl = document.getElementById('simpleInstallModal');
+    this.btnCloseSimpleInstallEl = document.getElementById('btnCloseSimpleInstall');
+    this.btnDoPwaInstallEl = document.getElementById('btnDoPwaInstall');
+
+    // 새 카테고리 모달 관련
+    this.addCategoryModalEl = document.getElementById('addCategoryModal');
+    this.btnCloseAddCatModalEl = document.getElementById('btnCloseAddCatModal');
+    this.btnCancelAddCatEl = document.getElementById('btnCancelAddCat');
+    this.btnSaveCategoryEl = document.getElementById('btnSaveCategory');
+    this.newCategoryNameInputEl = document.getElementById('newCategoryNameInput');
+    this.iconSelectorGridEl = document.getElementById('iconSelectorGrid');
+    this.colorSelectorRowEl = document.getElementById('colorSelectorRow');
+  }
+
+  bindEvents() {
+    // 카테고리 탭 변경
+    this.categoryNavEl.addEventListener('click', (e) => {
+      // 삭제 버튼 클릭 체크
+      const delBtn = e.target.closest('.chip-del-btn');
+      if (delBtn) {
+        e.stopPropagation();
+        const catId = delBtn.getAttribute('data-cat-id');
+        this.deleteCustomCategory(catId);
+        return;
+      }
+
+      const chip = e.target.closest('.cat-chip');
+      if (!chip) return;
+      const category = chip.getAttribute('data-category');
+      this.setCategory(category);
+    });
+
+    // 카테고리 추가(+) 버튼 클릭
+    this.btnAddCategoryEl.addEventListener('click', () => this.openAddCategoryModal());
+    this.btnCloseAddCatModalEl.addEventListener('click', () => this.closeAddCategoryModal());
+    this.btnCancelAddCatEl.addEventListener('click', () => this.closeAddCategoryModal());
+    this.btnSaveCategoryEl.addEventListener('click', () => this.handleSaveNewCategory());
+
+    // 아이콘 선택
+    this.iconSelectorGridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.icon-pick-btn');
+      if (!btn) return;
+      this.iconSelectorGridEl.querySelectorAll('.icon-pick-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      this.selectedIcon = btn.getAttribute('data-icon');
+    });
+
+    // 색상 선택
+    this.colorSelectorRowEl.addEventListener('click', (e) => {
+      const dot = e.target.closest('.color-dot');
+      if (!dot) return;
+      this.colorSelectorRowEl.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      this.selectedColor = dot.getAttribute('data-color');
+    });
+
+    // 메시지 전송
+    this.btnSendEl.addEventListener('click', () => this.handleSendMessage());
+    this.messageInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        this.handleSendMessage();
+      }
+    });
+
+    // 사진 / 파일 업로드 트리거
+    this.btnPhotoUploadEl.addEventListener('click', () => this.photoInputEl.click());
+    this.btnFileUploadEl.addEventListener('click', () => this.fileInputEl.click());
+
+    this.photoInputEl.addEventListener('change', (e) => this.handlePhotoSelected(e));
+    this.fileInputEl.addEventListener('change', (e) => this.handleFileSelected(e));
+    this.btnCancelAttachEl.addEventListener('click', () => this.clearAttachment());
+
+    // 공유 모달 열기/닫기
+    this.btnShareModalEl.addEventListener('click', () => this.openShareModal());
+    this.btnCloseShareModalEl.addEventListener('click', () => this.closeShareModal());
+    this.btnCancelShareEl.addEventListener('click', () => this.closeShareModal());
+    this.btnConfirmShareEl.addEventListener('click', () => this.handleConfirmShare());
+
+    // 빠른 공유 대상 프리셋 클릭
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.shareRecipientInputEl.value = btn.getAttribute('data-name');
+      });
+    });
+
+    // 백업/메뉴 모달
+    this.btnBackupEl.addEventListener('click', () => this.menuModalEl.style.display = 'flex');
+    this.btnCloseMenuModalEl.addEventListener('click', () => this.menuModalEl.style.display = 'none');
+    this.btnLoadSampleDataEl.addEventListener('click', () => {
+      this.messages = [...DEFAULT_SAMPLES];
+      this.saveMessages();
+      this.render();
+      this.menuModalEl.style.display = 'none';
+      alert('예시 데이터가 복원되었습니다.');
+    });
+    this.btnClearDataEl.addEventListener('click', () => {
+      if (confirm('모든 대화 및 분류 데이터를 초기화할까요?')) {
+        this.messages = [];
+        this.customCategories = [];
+        this.saveMessages();
+        this.saveCustomCategories();
+        this.renderCustomCategoriesUI();
+        this.setCategory('all');
+        this.render();
+        this.menuModalEl.style.display = 'none';
+      }
+    });
+    this.btnExportJsonEl.addEventListener('click', () => {
+      const exportData = {
+        messages: this.messages,
+        customCategories: this.customCategories
+      };
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', `metalk_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    });
+
+    // 카카오 가이드 모달 이벤트
+    this.btnOpenKakaoGuideEl.addEventListener('click', () => {
+      this.menuModalEl.style.display = 'none';
+      this.kakaoGuideModalEl.style.display = 'flex';
+      this.appShareUrlInputEl.value = window.location.href;
+    });
+    this.btnCloseKakaoGuideModalEl.addEventListener('click', () => this.kakaoGuideModalEl.style.display = 'none');
+    this.btnConfirmKakaoGuideEl.addEventListener('click', () => this.kakaoGuideModalEl.style.display = 'none');
+
+    this.btnCopyAppUrlEl.addEventListener('click', () => {
+      navigator.clipboard.writeText(this.appShareUrlInputEl.value).then(() => {
+        alert('카톡 링크가 복사되었습니다! 카톡 나와의 채팅방에 붙여넣어 상단 고정(핀)해보세요.');
+      });
+    });
+
+    // 카카오톡 실제 앱 공유 버튼 이벤트
+    this.btnKakaoTalkShareEl.addEventListener('click', () => this.handleDirectKakaoShare());
+
+    // 간편 설치 UI 이벤트
+    this.btnCloseBannerEl.addEventListener('click', () => {
+      this.quickInstallBannerEl.style.display = 'none';
+    });
+    this.btnBannerInstallEl.addEventListener('click', () => this.openSimpleInstallModal());
+    this.btnHeaderInstallEl.addEventListener('click', () => this.openSimpleInstallModal());
+    this.btnCloseSimpleInstallEl.addEventListener('click', () => {
+      this.simpleInstallModalEl.style.display = 'none';
+    });
+    this.btnDoPwaInstallEl.addEventListener('click', () => this.triggerNativeInstall());
+  }
+
+  openSimpleInstallModal() {
+    this.simpleInstallModalEl.style.display = 'flex';
+  }
+
+  triggerNativeInstall() {
+    if (window.deferredPwaPrompt) {
+      window.deferredPwaPrompt.prompt();
+      window.deferredPwaPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          alert('미톡 앱 설치가 시작되었습니다!');
+          this.simpleInstallModalEl.style.display = 'none';
+          this.quickInstallBannerEl.style.display = 'none';
+        }
+        window.deferredPwaPrompt = null;
+      });
+    } else {
+      // PWA 프롬프트가 아직 준비되지 않았거나 iOS인 경우
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        alert('아이폰/아이패드 설치 안내:\n1. 브라우저 하단의 [공유] 버튼(네모 화살표) 클릭\n2. [홈 화면에 추가]를 누르면 즉시 앱이 설치됩니다!');
+      } else {
+        alert('브라우저 우측 상단 메뉴(점 3개 ⋮)를 누른 후\n[홈 화면에 추가] 또는 [앱 설치]를 클릭하시면 1초 만에 설치됩니다!');
+      }
+    }
+  }
+
+  // 커스텀 카테고리 칩 및 하단 라디오 UI 렌더링
+  renderCustomCategoriesUI() {
+    let chipsHtml = '';
+    let radiosHtml = '';
+
+    this.customCategories.forEach(cat => {
+      const isActive = this.currentCategory === cat.id ? 'active' : '';
+      chipsHtml += `
+        <button class="cat-chip custom-chip ${isActive}" data-category="${cat.id}" style="${isActive ? `background-color:${cat.color};border-color:${cat.color};` : ''}">
+          <i class="fa-solid ${cat.icon}" style="color:${isActive ? '#fff' : cat.color};"></i>
+          <span>${this.escapeHtml(cat.name)}</span>
+          <span class="count-badge" id="count-custom-${cat.id}">0</span>
+          <span class="chip-del-btn" data-cat-id="${cat.id}" title="카테고리 삭제"><i class="fa-solid fa-xmark"></i></span>
+        </button>
+      `;
+
+      radiosHtml += `
+        <label class="radio-label">
+          <input type="radio" name="writeType" value="${cat.id}">
+          <span><i class="fa-solid ${cat.icon}" style="color:${cat.color};"></i> ${this.escapeHtml(cat.name)}</span>
+        </label>
+      `;
+    });
+
+    this.customCategoryChipsSlotEl.innerHTML = chipsHtml;
+    this.customCategoryRadiosSlotEl.innerHTML = radiosHtml;
+  }
+
+  openAddCategoryModal() {
+    this.newCategoryNameInputEl.value = '';
+    this.addCategoryModalEl.style.display = 'flex';
+    this.newCategoryNameInputEl.focus();
+  }
+
+  closeAddCategoryModal() {
+    this.addCategoryModalEl.style.display = 'none';
+  }
+
+  handleSaveNewCategory() {
+    const name = this.newCategoryNameInputEl.value.trim();
+    if (!name) {
+      alert('카테고리 이름을 입력해주세요.');
+      return;
+    }
+
+    const defaultNames = ['전체', '메모', '링크', '사진', '파일', '공유함'];
+    if (defaultNames.includes(name) || this.customCategories.some(c => c.name === name)) {
+      alert('이미 존재하는 카테고리 이름입니다.');
+      return;
+    }
+
+    const newCat = {
+      id: 'custom_' + Date.now(),
+      name: name,
+      icon: this.selectedIcon || 'fa-tag',
+      color: this.selectedColor || '#e53e3e'
+    };
+
+    this.customCategories.push(newCat);
+    this.saveCustomCategories();
+    this.renderCustomCategoriesUI();
+    this.closeAddCategoryModal();
+
+    // 새로 생성된 카테고리로 즉시 전환
+    this.setCategory(newCat.id);
+  }
+
+  deleteCustomCategory(catId) {
+    const cat = this.customCategories.find(c => c.id === catId);
+    if (!cat) return;
+
+    if (confirm(`'${cat.name}' 카테고리를 삭제하시겠습니까?\n(해당 카테고리로 저장된 메시지는 일반 메모로 유지됩니다)`)) {
+      this.customCategories = this.customCategories.filter(c => c.id !== catId);
+      this.saveCustomCategories();
+
+      // 메시지들의 카테고리를 memo로 안전하게 전환
+      this.messages.forEach(m => {
+        if (m.category === catId) {
+          m.category = 'memo';
+        }
+      });
+      this.saveMessages();
+
+      if (this.currentCategory === catId) {
+        this.currentCategory = 'all';
+      }
+      this.renderCustomCategoriesUI();
+      this.setCategory(this.currentCategory);
+    }
+  }
+
+  setCategory(category) {
+    this.currentCategory = category;
+    document.querySelectorAll('.cat-chip').forEach(btn => {
+      const catVal = btn.getAttribute('data-category');
+      const isTarget = catVal === category;
+      if (isTarget) {
+        btn.classList.add('active');
+        const customCat = this.customCategories.find(c => c.id === catVal);
+        if (customCat) {
+          btn.style.backgroundColor = customCat.color;
+          btn.style.borderColor = customCat.color;
+          const icon = btn.querySelector('i');
+          if (icon) icon.style.color = '#fff';
+        }
+      } else {
+        btn.classList.remove('active');
+        const customCat = this.customCategories.find(c => c.id === catVal);
+        if (customCat) {
+          btn.style.backgroundColor = '#ffffff';
+          btn.style.borderColor = '#d2dbe5';
+          const icon = btn.querySelector('i');
+          if (icon) icon.style.color = customCat.color;
+        }
+      }
+    });
+
+    // 헤더 타이틀 및 공유 보조바 처리
+    if (category === 'shared') {
+      this.currentViewTitleEl.textContent = '다른 사람에게 공유한 대화함';
+      this.sharedRecipientsBarEl.style.display = 'flex';
+      this.renderSharedRecipientChips();
+    } else {
+      this.sharedRecipientsBarEl.style.display = 'none';
+      const customCat = this.customCategories.find(c => c.id === category);
+      if (customCat) {
+        this.currentViewTitleEl.textContent = `${customCat.name} 보관함`;
+      } else {
+        const titles = {
+          all: '나와의 대화 (전체)',
+          memo: '나만의 메모장 📝',
+          link: '보관된 링크 모음 🔗',
+          photo: '사진 갤러리 📷',
+          file: '보관된 파일 목록 📁'
+        };
+        this.currentViewTitleEl.textContent = titles[category] || '나와의 대화';
+      }
+    }
+
+    this.render();
+  }
+
+  // 공유 탭 내에서 수신자별로 대화형 구분
+  renderSharedRecipientChips() {
+    const recipients = Array.from(new Set(
+      this.messages.filter(m => m.isShared && m.sharedTo).map(m => m.sharedTo)
+    ));
+
+    let html = `<button class="recip-chip ${this.currentRecipientFilter === 'all' ? 'active' : ''}" data-recip="all">전체 대상</button>`;
+    recipients.forEach(name => {
+      const active = this.currentRecipientFilter === name ? 'active' : '';
+      html += `<button class="recip-chip ${active}" data-recip="${name}">${this.escapeHtml(name)}</button>`;
+    });
+
+    this.recipientChipsContainerEl.innerHTML = html;
+
+    this.recipientChipsContainerEl.querySelectorAll('.recip-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        this.currentRecipientFilter = chip.getAttribute('data-recip');
+        this.renderSharedRecipientChips();
+        this.render();
+      });
+    });
+  }
+
+  handlePhotoSelected(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      this.stagedAttachment = {
+        type: 'photo',
+        fileName: file.name,
+        dataUrl: event.target.result
+      };
+      this.showAttachmentPreview(`<i class="fa-solid fa-image"></i> 사진 선택됨: ${file.name}`);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  handleFileSelected(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const sizeFormatted = file.size > 1024 * 1024
+      ? (file.size / (1024 * 1024)).toFixed(1) + ' MB'
+      : (file.size / 1024).toFixed(1) + ' KB';
+
+    this.stagedAttachment = {
+      type: 'file',
+      fileName: file.name,
+      fileSize: sizeFormatted,
+      fileType: file.name.split('.').pop() || 'file'
+    };
+    this.showAttachmentPreview(`<i class="fa-solid fa-file"></i> 파일 선택됨: ${file.name} (${sizeFormatted})`);
+    e.target.value = '';
+  }
+
+  showAttachmentPreview(html) {
+    this.previewContentEl.innerHTML = html;
+    this.attachmentPreviewEl.style.display = 'flex';
+  }
+
+  clearAttachment() {
+    this.stagedAttachment = null;
+    this.attachmentPreviewEl.style.display = 'none';
+    this.previewContentEl.innerHTML = '';
+  }
+
+  // 메시지 자동 분류 또는 선택 분류 판별
+  detectCategory(text, stagedAttachment) {
+    if (stagedAttachment) {
+      return stagedAttachment.type; // photo 또는 file
+    }
+
+    const checkedRadio = document.querySelector('input[name="writeType"]:checked');
+    const mode = checkedRadio ? checkedRadio.value : 'auto';
+
+    if (mode !== 'auto') {
+      return mode; // 사용자가 명시적으로 선택한 카테고리 (memo, link, photo, file, custom_*)
+    }
+
+    // 스마트 자동 분류 로직
+    const urlPattern = /(https?:\/\/[^\s]+)/gi;
+    if (urlPattern.test(text)) {
+      return 'link';
+    }
+
+    return 'memo';
+  }
+
+  handleSendMessage() {
+    const text = this.messageInputEl.value.trim();
+    if (!text && !this.stagedAttachment) return;
+
+    const category = this.detectCategory(text, this.stagedAttachment);
+    let newMsg = {
+      id: 'msg_' + Date.now(),
+      category: category,
+      content: text,
+      timestamp: Date.now(),
+      isShared: false,
+      sharedTo: null
+    };
+
+    if (category === 'link') {
+      const match = text.match(/(https?:\/\/[^\s]+)/i);
+      newMsg.url = match ? match[0] : (text.startsWith('http') ? text : 'https://' + text);
+      try {
+        const parsed = new URL(newMsg.url);
+        newMsg.urlTitle = parsed.hostname + ' 바로가기';
+      } catch (err) {
+        newMsg.urlTitle = '링크 페이지';
+      }
+    } else if (category === 'photo' && this.stagedAttachment) {
+      newMsg.imageUrl = this.stagedAttachment.dataUrl;
+    } else if (category === 'file' && this.stagedAttachment) {
+      newMsg.fileName = this.stagedAttachment.fileName;
+      newMsg.fileSize = this.stagedAttachment.fileSize;
+      newMsg.fileType = this.stagedAttachment.fileType;
+    }
+
+    this.messages.push(newMsg);
+    this.saveMessages();
+    this.clearAttachment();
+    this.messageInputEl.value = '';
+
+    this.render();
+    this.scrollToBottom();
+  }
+
+  // 공유 모달 열기
+  openShareModal(preselectedItem = null) {
+    this.shareRecipientInputEl.value = '';
+    this.shareDirectMessageEl.value = '';
+
+    // 최근 내게 쓴 글 목록 체크박스 리스트업
+    const myItems = this.messages.filter(m => !m.isShared).slice(-6).reverse();
+    let html = '';
+    myItems.forEach((m) => {
+      const isChecked = preselectedItem && preselectedItem.id === m.id ? 'checked' : '';
+      const catIcon = this.getCategoryIcon(m.category);
+      const textPreview = m.content || m.fileName || (m.category === 'photo' ? '[사진]' : '');
+      html += `
+        <label class="share-select-item">
+          <input type="checkbox" name="shareTargetItem" value="${m.id}" ${isChecked}>
+          <span>${catIcon} ${this.escapeHtml(textPreview.slice(0, 32))}</span>
+        </label>
+      `;
+    });
+    this.shareItemsListEl.innerHTML = html || '<p style="font-size:0.8rem;color:#999;padding:6px;">공유할 내역이 없습니다.</p>';
+
+    this.shareModalEl.style.display = 'flex';
+  }
+
+  closeShareModal() {
+    this.shareModalEl.style.display = 'none';
+  }
+
+  handleConfirmShare() {
+    const recipient = this.shareRecipientInputEl.value.trim();
+    if (!recipient) {
+      alert('받는 사람 또는 대화방 이름을 입력하세요 (예: 김대리, 마케팅팀)');
+      return;
+    }
+
+    const checkedBoxes = document.querySelectorAll('input[name="shareTargetItem"]:checked');
+    const directMsg = this.shareDirectMessageEl.value.trim();
+
+    if (checkedBoxes.length === 0 && !directMsg) {
+      alert('공유할 항목을 선택하거나 메시지를 작성해주세요.');
+      return;
+    }
+
+    // 선택된 항목들을 공유 메시지로 복제 생성 (대화형 구분)
+    checkedBoxes.forEach(box => {
+      const orig = this.messages.find(m => m.id === box.value);
+      if (orig) {
+        this.messages.push({
+          ...orig,
+          id: 'shared_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+          isShared: true,
+          sharedTo: recipient,
+          timestamp: Date.now()
+        });
+      }
+    });
+
+    // 직접 작성한 메시지도 공유로 추가
+    if (directMsg) {
+      const category = this.detectCategory(directMsg, null);
+      let newShared = {
+        id: 'shared_' + Date.now(),
+        category: category,
+        content: directMsg,
+        timestamp: Date.now(),
+        isShared: true,
+        sharedTo: recipient
+      };
+      if (category === 'link') {
+        const match = directMsg.match(/(https?:\/\/[^\s]+)/i);
+        newShared.url = match ? match[0] : (directMsg.startsWith('http') ? directMsg : 'https://' + directMsg);
+        try {
+          const parsed = new URL(newShared.url);
+          newShared.urlTitle = parsed.hostname + ' 바로가기';
+        } catch(e) {}
+      }
+      this.messages.push(newShared);
+    }
+
+    this.saveMessages();
+    this.closeShareModal();
+
+    // 공유 완료 후 공유함 탭으로 전환하여 대화형 화면 확인
+    this.setCategory('shared');
+    this.scrollToBottom();
+  }
+
+  // 실제 카카오톡 앱으로 메시지/내용 내보내기 (KakaoTalk Link Scheme / Web Share API)
+  handleDirectKakaoShare() {
+    const checkedBoxes = document.querySelectorAll('input[name="shareTargetItem"]:checked');
+    const directMsg = this.shareDirectMessageEl.value.trim();
+
+    let shareTextList = [];
+    checkedBoxes.forEach(box => {
+      const orig = this.messages.find(m => m.id === box.value);
+      if (orig) {
+        const text = orig.content || orig.url || orig.fileName || '';
+        shareTextList.push(`[${this.getCategoryLabel(orig.category)}] ${text}`);
+      }
+    });
+
+    if (directMsg) {
+      shareTextList.push(directMsg);
+    }
+
+    if (shareTextList.length === 0) {
+      alert('카카오톡으로 보낼 항목을 선택하거나 메시지를 입력하세요.');
+      return;
+    }
+
+    const fullMessage = `[미톡(Me Talk) 공유]\n` + shareTextList.join('\n');
+
+    // 1. 모바일 기기의 시스템 Web Share API 지원 시 (카톡 선택 가능)
+    if (navigator.share) {
+      navigator.share({
+        title: '미톡(Me Talk) 내역 공유',
+        text: fullMessage,
+        url: window.location.href
+      }).then(() => {
+        this.closeShareModal();
+      }).catch((e) => {
+        console.log('Share canceled or failed', e);
+      });
+      return;
+    }
+
+    // 2. 카카오톡 스킴 호출 시도 또는 클립보드 복사 후 카카오톡 실행
+    navigator.clipboard.writeText(fullMessage).then(() => {
+      const openKakao = confirm('내용이 클립보드에 복사되었습니다!\n카카오톡을 열어 대화방에 바로 붙여넣으시겠습니까?');
+      if (openKakao) {
+        window.location.href = 'kakaolink://';
+      }
+    }).catch(() => {
+      alert('공유할 내용:\n' + fullMessage);
+    });
+
+    this.closeShareModal();
+  }
+
+  deleteMessage(id) {
+    if (confirm('이 메시지를 삭제하시겠습니까?')) {
+      this.messages = this.messages.filter(m => m.id !== id);
+      this.saveMessages();
+      this.render();
+    }
+  }
+
+  renderCounts() {
+    const totalAll = this.messages.length;
+    const memoCount = this.messages.filter(m => m.category === 'memo').length;
+    const linkCount = this.messages.filter(m => m.category === 'link').length;
+    const photoCount = this.messages.filter(m => m.category === 'photo').length;
+    const fileCount = this.messages.filter(m => m.category === 'file').length;
+    const sharedCount = this.messages.filter(m => m.isShared).length;
+
+    this.countAllEl.textContent = totalAll;
+    this.countMemoEl.textContent = memoCount;
+    this.countLinkEl.textContent = linkCount;
+    this.countPhotoEl.textContent = photoCount;
+    this.countFileEl.textContent = fileCount;
+    this.countSharedEl.textContent = sharedCount;
+
+    // 커스텀 카테고리 카운트 업데이트
+    this.customCategories.forEach(cat => {
+      const el = document.getElementById(`count-custom-${cat.id}`);
+      if (el) {
+        const count = this.messages.filter(m => m.category === cat.id).length;
+        el.textContent = count;
+      }
+    });
+  }
+
+  render() {
+    this.renderCounts();
+
+    // 필터링 적용
+    let filtered = this.messages;
+
+    if (this.currentCategory === 'shared') {
+      filtered = filtered.filter(m => m.isShared);
+      if (this.currentRecipientFilter !== 'all') {
+        filtered = filtered.filter(m => m.sharedTo === this.currentRecipientFilter);
+      }
+    } else if (this.currentCategory !== 'all') {
+      filtered = filtered.filter(m => m.category === this.currentCategory);
+    }
+
+    if (filtered.length === 0) {
+      this.messageListEl.innerHTML = `
+        <div class="empty-state">
+          <i class="${this.getCategoryIconClass(this.currentCategory)}"></i>
+          <p>저장된 내역이 없습니다.</p>
+          <span>하단 입력창에 메모, 링크, 사진, 파일을 남겨보세요!</span>
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    filtered.forEach(msg => {
+      const timeStr = this.formatTime(msg.timestamp);
+      const isSharedMsg = msg.isShared;
+
+      // 대화형 구분: 내게 쓴 메시지 vs 다른 사람에게 공유한 메시지
+      const rowClass = isSharedMsg ? 'message-row shared-message' : 'message-row my-message';
+
+      html += `
+        <div class="${rowClass}" data-id="${msg.id}">
+          ${isSharedMsg ? `
+            <div class="shared-header-info">
+              <span class="shared-tag"><i class="fa-solid fa-paper-plane"></i> 대화형 공유</span>
+              <span>받는 사람: <strong>${this.escapeHtml(msg.sharedTo || '미지정')}</strong></span>
+            </div>
+          ` : ''}
+
+          <div class="bubble-container">
+            ${isSharedMsg ? `
+              <div class="shared-avatar-badge" title="${this.escapeHtml(msg.sharedTo || '공유 대상')}">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            ` : ''}
+
+            <div class="bubble">
+              <!-- 빠른 메뉴 버튼 (삭제, 공유, 복사) -->
+              <div class="bubble-actions">
+                <button class="bubble-act-btn btn-copy" title="복사"><i class="fa-regular fa-copy"></i></button>
+                ${!isSharedMsg ? `<button class="bubble-act-btn btn-share-one" title="다른 사람에게 공유"><i class="fa-solid fa-share-nodes"></i></button>` : ''}
+                <button class="bubble-act-btn btn-del" title="삭제"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+
+              <!-- 카테고리별 내부 렌더링 -->
+              ${this.renderCardBody(msg)}
+            </div>
+
+            <div class="message-meta">
+              <span class="category-tag ${this.getCategoryTagClass(msg.category)}" style="${this.getCategoryTagStyle(msg.category)}">
+                ${this.getCategoryIcon(msg.category)} ${this.getCategoryLabel(msg.category)}
+              </span>
+              <span class="time-label">${timeStr}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    this.messageListEl.innerHTML = html;
+    this.bindBubbleActions();
+  }
+
+  renderCardBody(msg) {
+    let bodyHtml = '';
+
+    if (msg.category === 'link') {
+      bodyHtml = `
+        <div class="card-content-link">
+          ${msg.content ? `<div class="link-desc">${this.escapeHtml(msg.content)}</div>` : ''}
+          <div class="link-preview-box" onclick="window.open('${msg.url || '#'}', '_blank')">
+            <div class="link-title"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${this.escapeHtml(msg.urlTitle || '웹사이트 열기')}</div>
+            <div class="link-url">${this.escapeHtml(msg.url || '')}</div>
+          </div>
+        </div>
+      `;
+    } else if (msg.category === 'photo') {
+      bodyHtml = `
+        <div class="card-content-photo">
+          <img src="${msg.imageUrl || ''}" alt="사진" onclick="window.open('${msg.imageUrl || ''}', '_blank')">
+          ${msg.content ? `<div style="margin-top:6px;">${this.escapeHtml(msg.content)}</div>` : ''}
+        </div>
+      `;
+    } else if (msg.category === 'file') {
+      bodyHtml = `
+        <div class="card-content-file">
+          <i class="fa-solid fa-file-pdf file-icon"></i>
+          <div class="file-info">
+            <span class="file-name">${this.escapeHtml(msg.fileName || '문서파일')}</span>
+            <span class="file-size">${this.escapeHtml(msg.fileSize || '다운로드 가능')}</span>
+          </div>
+          <button class="btn-download-file" onclick="alert('파일 다운로드가 시작되었습니다: ${this.escapeHtml(msg.fileName || '')}')">
+            <i class="fa-solid fa-download"></i>
+          </button>
+        </div>
+        ${msg.content && msg.content !== msg.fileName ? `<div style="margin-top:6px;">${this.escapeHtml(msg.content)}</div>` : ''}
+      `;
+    } else {
+      // memo or custom category
+      bodyHtml = `<div>${this.escapeHtml(msg.content || '').replace(/\n/g, '<br>')}</div>`;
+    }
+
+    return bodyHtml;
+  }
+
+  bindBubbleActions() {
+    this.messageListEl.querySelectorAll('.message-row').forEach(row => {
+      const id = row.getAttribute('data-id');
+      const msg = this.messages.find(m => m.id === id);
+      if (!msg) return;
+
+      const btnDel = row.querySelector('.btn-del');
+      if (btnDel) {
+        btnDel.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.deleteMessage(id);
+        });
+      }
+
+      const btnShareOne = row.querySelector('.btn-share-one');
+      if (btnShareOne) {
+        btnShareOne.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.openShareModal(msg);
+        });
+      }
+
+      const btnCopy = row.querySelector('.btn-copy');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const copyText = msg.content || msg.url || msg.fileName || '';
+          navigator.clipboard.writeText(copyText).then(() => {
+            alert('클립보드에 복사되었습니다.');
+          }).catch(() => {
+            alert('복사되었습니다: ' + copyText);
+          });
+        });
+      }
+    });
+  }
+
+  scrollToBottom() {
+    setTimeout(() => {
+      const chatArea = document.getElementById('chatArea');
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }, 50);
+  }
+
+  formatTime(timestamp) {
+    const date = new Date(timestamp);
+    let hours = date.getHours();
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? '오후' : '오전';
+    hours = hours % 12 || 12;
+    return `${ampm} ${hours}:${minutes}`;
+  }
+
+  getCategoryLabel(category) {
+    const map = {
+      memo: '메모',
+      link: '링크',
+      photo: '사진',
+      file: '파일'
+    };
+    if (map[category]) return map[category];
+    const custom = this.customCategories.find(c => c.id === category);
+    return custom ? custom.name : '기록';
+  }
+
+  getCategoryIcon(category) {
+    const map = {
+      memo: '<i class="fa-solid fa-note-sticky"></i>',
+      link: '<i class="fa-solid fa-link"></i>',
+      photo: '<i class="fa-solid fa-image"></i>',
+      file: '<i class="fa-solid fa-file-lines"></i>'
+    };
+    if (map[category]) return map[category];
+    const custom = this.customCategories.find(c => c.id === category);
+    return custom ? `<i class="fa-solid ${custom.icon}"></i>` : '<i class="fa-solid fa-comment"></i>';
+  }
+
+  getCategoryTagClass(category) {
+    return `cat-${category}-tag`;
+  }
+
+  getCategoryTagStyle(category) {
+    const custom = this.customCategories.find(c => c.id === category);
+    if (custom) {
+      return `color: ${custom.color}; background-color: rgba(0,0,0,0.06);`;
+    }
+    return '';
+  }
+
+  getCategoryIconClass(category) {
+    const map = {
+      all: 'fa-regular fa-comments',
+      memo: 'fa-regular fa-note-sticky',
+      link: 'fa-solid fa-link',
+      photo: 'fa-regular fa-image',
+      file: 'fa-regular fa-folder-open',
+      shared: 'fa-solid fa-share-nodes'
+    };
+    if (map[category]) return map[category];
+    const custom = this.customCategories.find(c => c.id === category);
+    return custom ? `fa-solid ${custom.icon}` : 'fa-regular fa-comments';
+  }
+
+  escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+}
+
+// PWA 설치 프롬프트 이벤트 캐치
+window.deferredPwaPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.deferredPwaPrompt = e;
+  const banner = document.getElementById('quickInstallBanner');
+  if (banner) banner.style.display = 'flex';
+});
+
+// 서비스 워커 등록 (PWA 앱 설치 지원)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.log('ServiceWorker registration skipped:', err);
+    });
+  });
+}
+
+// 앱 실행
+document.addEventListener('DOMContentLoaded', () => {
+  window.meTalkApp = new MeTalkApp();
+});
+
+</script>
+</body>
+</html>
